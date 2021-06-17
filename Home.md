@@ -5,3 +5,6 @@ Welcome to the GUIFramework wiki!
 
 ## Settings
 [GUIFramework settings](https://github.com/LazyPanda07/GUIFramework/wiki/GUIFramework-settings)
+
+## Documentation
+[Link to documentation](https://lazypanda07.github.io/GUIFramework/)
