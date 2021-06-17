@@ -1,1 +1,0 @@
-[Link to documentation](https://lazypanda07.github.io/GUIFramework/)
