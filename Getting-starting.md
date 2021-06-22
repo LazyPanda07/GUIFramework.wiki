@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "GUIFramework.h"
+#include "WindowHolder.h"
 #include "Composites/SeparateWindow.h"
 #include "Components/Button.h"
 
@@ -16,20 +17,15 @@ void test(const wstring& className, const wstring& title, const string& function
 
 	utility::ComponentSettings settings(WS_BORDER, x, y, 800, 600);
 
-	unique_ptr<SeparateWindow> mainWindow(make_unique<SeparateWindow>(className, title, settings, functionName));
+	WindowHolder holder(make_unique<SeparateWindow>(className, title, settings, functionName));
 
-	mainWindow->setExitMode(BaseComponent::exitMode::quit);
+	holder.get()->setExitMode(BaseComponent::exitMode::quit);
 
-	new Button(L"SimpleButton", L"Some text on button", 0, 0, mainWindow.get(), [](WPARAM, LPARAM) -> LRESULT { cout << "Click" << endl; return 0; });
+	new Button(L"SimpleButton", L"Some text on button", 0, 0, holder.get(), [](WPARAM, LPARAM) -> LRESULT { cout << "Click" << endl; return 0; });
 
-	MSG msg = {};
+	holder.get()->setLargeIcon("assets/icon.ico");
 
-	while (GetMessageW(&msg, nullptr, NULL, NULL))
-	{
-		TranslateMessage(&msg);
-
-		DispatchMessageW(&msg);
-	}
+	holder.runMainLoop();
 }
 
 CREATE_DEFAULT_WINDOW_FUNCTION(main)
@@ -38,7 +34,7 @@ int main(int argc, char** argv)
 {
 	gui_framework::GUIFramework& ref = gui_framework::GUIFramework::get();
 
-	ref.addTask([]() { test(L"Main window", L"Title", "main", 300, 200); });
+	thread(test, L"Main window", L"Title", "main", 300, 200).detach();
 
 	string s;
 
@@ -49,25 +45,16 @@ int main(int argc, char** argv)
 
 	return 0;
 }
+
 ```
 # Result
-![Window with button](https://user-images.githubusercontent.com/40473939/122483915-0bf90500-cfed-11eb-8cd5-8681ccdcb1c0.png)
+![Window with button](https://user-images.githubusercontent.com/40473939/123003833-37089d80-d3cd-11eb-895c-a43f5481e585.png)
 
 # Comments
 * CREATE_DEFAULT_WINDOW_FUNCTION(main) macro for creation default separate window procedure. You need to do this for each separate and child window, and after pass this name to constructor. 
-* In this example window creates and works in another thread by calling ```ref.addTask([]() { test(L"Main window", L"Title", "main", 300, 200); });```. This method pass task to thread pool.
-* You need to write next code for each separate window:
-```
-MSG msg = {};
-
-while (GetMessageW(&msg, nullptr, NULL, NULL))
-{
-	TranslateMessage(&msg);
-
-	DispatchMessageW(&msg);
-}
-```
-This cycle handles all messages for your window.
-* This code ```mainWindow->setExitMode(BaseComponent::exitMode::quit);``` control close behavior. quit fully close all windows and stop receiving messages, destroyWindow(default) only close current window.
+* In this example window creates and works in another thread by calling ```thread(test, L"Main window", L"Title", "main", 300, 200).detach();```.
+* You need to write next code for each WindowHolder: ```holder.runMainLoop();```
+This method handles all messages for your window.
+* This code ```holder.get()->setExitMode(BaseComponent::exitMode::quit);``` control close behavior. quit fully close all windows and stop receiving messages, destroyWindow(default) only close current window.
 * This ```#pragma comment (lib, "GUIFramework.lib")``` link program with GUIFramework library.
 * All styles in ```utility::ComponentSettings``` is WinAPI styles.
