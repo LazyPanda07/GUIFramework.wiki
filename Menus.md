@@ -26,3 +26,5 @@ void createMenus(gui_framework::SeparateWindow* ptr)
     menu->addMenuItem(make_unique<DropDownMenuItem>(L"Popup", popup.getHandle()));
 }
 ```
+# Result
+![Menus](https://user-images.githubusercontent.com/40473939/128516721-ceed40e1-ea21-4085-907c-46d0d4502d7b.png)
