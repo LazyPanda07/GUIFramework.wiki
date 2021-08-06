@@ -19,7 +19,7 @@ void createMenus(gui_framework::SeparateWindow* ptr)
 
 	menu->addMenuItem(make_unique<MenuItem>(L"First", []() { cout << "First" << endl; }));
 
-	auto& popup = ptr->addPopupMenu(L"Second");
+	Menu& popup = ptr->addPopupMenu(L"Second");
 
 	popup.addMenuItem(make_unique<MenuItem>(L"Inside", []() { cout << "Inside" << endl; }));
 
