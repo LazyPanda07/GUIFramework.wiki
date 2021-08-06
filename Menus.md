@@ -13,16 +13,16 @@ If you want to add a dropdown menu item, you need to follow these steps:
 ```
 void createMenus(gui_framework::SeparateWindow* ptr)
 {
-	using namespace gui_framework;
+    using namespace gui_framework;
 
-	unique_ptr<Menu>& menu = ptr->createMainMenu(L"MainMenu");
+    unique_ptr<Menu>& menu = ptr->createMainMenu(L"MainMenu");
 
-	menu->addMenuItem(make_unique<MenuItem>(L"First", []() { cout << "First" << endl; }));
+    menu->addMenuItem(make_unique<MenuItem>(L"First", []() { cout << "First" << endl; }));
 
-	Menu& popup = ptr->addPopupMenu(L"Second");
+    Menu& popup = ptr->addPopupMenu(L"Second");
 
-	popup.addMenuItem(make_unique<MenuItem>(L"Inside", []() { cout << "Inside" << endl; }));
+    popup.addMenuItem(make_unique<MenuItem>(L"Inside", []() { cout << "Inside" << endl; }));
 
-	menu->addMenuItem(make_unique<DropDownMenuItem>(L"Popup", popup.getHandle()));
+    menu->addMenuItem(make_unique<DropDownMenuItem>(L"Popup", popup.getHandle()));
 }
 ```
