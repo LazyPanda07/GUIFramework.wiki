@@ -2,22 +2,27 @@ GUIFramework needs to initialize some variables, so it's read next gui_framework
 
 ```yaml
 {
-  "Settings": {
-    "usingDefaultCreators": true
-  },
-
-  "Threading": {
-    "threadsCount": 4
+  "settings": {
+    "usingDefaultCreators": true,
+    "threadsCount": 4,
+    "modules": [
+      {
+        "moduleName": "example.dll",
+        "pathToModule": null
+      },
+      {
+        "moduleName": "another_example.dll",
+        "pathToModule": "modules"
+      }
+    ]
   }
 }
+
 ``` 
 
-## Settings
+## settings
 This section contains main settings for GUIFramework.  
 
 * usingDefaultCreators(bool) - GUIFramework has standard creators for all components such as buttons, edit controls, etc. If this settings is on all this creators is loading to GUIFramework class.
-
-## Threading
-This section contains settings for ThreadPool submodule.  
-
 * threadsCount(int64_t) - GUIFramework class has addTask method for adding tasks in thread pool for doing them asynchronously, so you can set amount of threads to run this tasks. 0 value - takes all available threads.
+* modules(array) - Contains all modules for load. pathToModule may be null, which means that module is located in same folder as executable.
