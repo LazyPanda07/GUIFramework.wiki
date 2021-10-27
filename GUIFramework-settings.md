@@ -6,7 +6,7 @@ GUIFramework needs to initialize some variables, so it's read next gui_framework
     "usingCreators": true,
     "usingDeserializers": true,
     "threadsCount": 4,
-    "usingExtendedExceptions" : true,
+    "usingExtendedExceptions": true,
     "modules": [
       {
         "moduleName": "example.dll",
